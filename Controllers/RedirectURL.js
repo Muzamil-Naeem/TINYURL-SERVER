@@ -1,0 +1,19 @@
+import { URLs } from "../Models/url.js";
+
+export const RedirectURL = async (req, res) => {
+  const { shortId } = req.params;
+  try {
+    const resUrls = await URLs.find({ _id: shortId });
+    const element = resUrls[0];
+    console.log(element);
+
+   res.status(200).json({
+    ok : true,
+   });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({
+      ok: false,
+    });
+  }
+};
